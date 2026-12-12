@@ -119,7 +119,11 @@ describe("AppShell", () => {
     const switcher = within(header).getByRole("combobox", {
       name: /switch account/i,
     });
-    await user.selectOptions(switcher, auditor.id);
+    await user.click(switcher);
+    const option = await screen.findByRole("option", {
+      name: `${auditor.name} (${auditor.role})`,
+    });
+    await user.click(option);
 
     await waitFor(() => {
       expect(screen.getByTestId("current-account")).toHaveTextContent(
