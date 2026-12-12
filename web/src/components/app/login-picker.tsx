@@ -7,6 +7,7 @@ import { SampleBadge } from "@/components/app/sample-badge";
 import { homeFor } from "@/components/app/shell";
 import { BrandMark } from "@/components/landing/brand-mark";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -113,8 +114,8 @@ export function LoginPicker() {
             </CardDescription>
           </CardHeader>
 
-          <CardContent className="space-y-4">
-            <div className="space-y-2">
+          <CardContent className="flex flex-col gap-4">
+            <div className="flex flex-col gap-2">
               {accounts.map((account) => (
                 <button
                   key={account.id}
@@ -130,9 +131,7 @@ export function LoginPicker() {
                       {ROLE_SUMMARY[account.role]}
                     </span>
                   </span>
-                  <span className="shrink-0 rounded-full border border-border bg-surface px-2.5 py-0.5 text-xs font-semibold text-foreground">
-                    {account.role}
-                  </span>
+                  <Badge variant="outline">{account.role}</Badge>
                 </button>
               ))}
             </div>

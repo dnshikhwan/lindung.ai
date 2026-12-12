@@ -16,6 +16,8 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
 import { useStore } from "@/lib/app/store";
 
 export function SignupForm() {
@@ -86,49 +88,47 @@ export function SignupForm() {
           </CardHeader>
 
           <CardContent>
-            <form onSubmit={handleSubmit} noValidate className="space-y-4">
-              <div className="space-y-1.5">
-                <label
-                  htmlFor="workspace-name"
-                  className="block text-sm font-medium text-foreground"
-                >
-                  Workspace name
-                </label>
-                <input
-                  id="workspace-name"
-                  name="workspace"
-                  type="text"
-                  autoComplete="organization"
-                  value={workspace}
-                  onChange={(event) => setWorkspace(event.target.value)}
-                  placeholder="Syarikat Contoh Sdn Bhd"
-                  className="h-10 w-full min-w-0 rounded-lg border border-input bg-background px-3 text-sm text-foreground outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
-                />
-              </div>
+            <form
+              onSubmit={handleSubmit}
+              noValidate
+              className="flex flex-col gap-5"
+            >
+              <FieldGroup>
+                <Field>
+                  <FieldLabel htmlFor="workspace-name">
+                    Workspace name
+                  </FieldLabel>
+                  <Input
+                    id="workspace-name"
+                    name="workspace"
+                    type="text"
+                    autoComplete="organization"
+                    value={workspace}
+                    onChange={(event) => setWorkspace(event.target.value)}
+                    placeholder="Syarikat Contoh Sdn Bhd"
+                    className="h-10 px-3"
+                  />
+                </Field>
 
-              <div className="space-y-1.5">
-                <label
-                  htmlFor="your-name"
-                  className="block text-sm font-medium text-foreground"
-                >
-                  Your name
-                </label>
-                <input
-                  id="your-name"
-                  name="name"
-                  type="text"
-                  autoComplete="name"
-                  value={name}
-                  onChange={(event) => setName(event.target.value)}
-                  placeholder="Nurul Aini"
-                  className="h-10 w-full min-w-0 rounded-lg border border-input bg-background px-3 text-sm text-foreground outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
-                />
-              </div>
+                <Field>
+                  <FieldLabel htmlFor="your-name">Your name</FieldLabel>
+                  <Input
+                    id="your-name"
+                    name="name"
+                    type="text"
+                    autoComplete="name"
+                    value={name}
+                    onChange={(event) => setName(event.target.value)}
+                    placeholder="Nurul Aini"
+                    className="h-10 px-3"
+                  />
+                </Field>
+              </FieldGroup>
 
               <Button
                 type="submit"
                 size="lg"
-                className="mt-2 w-full rounded-full"
+                className="w-full rounded-full"
               >
                 Create workspace
               </Button>
