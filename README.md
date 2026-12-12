@@ -52,6 +52,20 @@ Questions use a direct REST call instead of Kafka: the question is masked, answe
 - Local LLMs and vision models are slower and weaker than hosted ones.
 - Docling and the VLM are heavy on a laptop. The VLM step is optional.
 
+## Landing page
+
+A static Next.js page lives in `web/` (Tailwind and shadcn/ui, no analytics, cookies or third-party requests).
+
+```bash
+cd web
+npm install
+npm run dev      # http://localhost:3000
+npm test         # Vitest, including copy-rule checks
+npm run build    # static export to web/out
+```
+
+Deploying on Vercel: framework Next.js, root directory `web`, output directory `out`.
+
 ## Repository layout (planned)
 
 ```
