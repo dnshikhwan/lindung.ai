@@ -37,23 +37,48 @@ export const example = {
     "Customer NRIC [NRIC_7F3A91] called from [PHONE_2C44D0] about card [CARD_B81E05]",
 };
 
-export const principles = [
-  {
-    title: "Raw data stays home",
-    body: "Original values live only in a trusted zone. The AI side receives masked data and nothing else.",
-  },
-  {
-    title: "Local models by default",
-    body: "Everything runs on your own machine with free local models, so nothing has to leave it.",
-  },
-  {
-    title: "Every reveal is logged",
-    body: "Restoring a real value needs the right role and a written reason, and the access is recorded.",
-  },
-  {
-    title: "Open source",
-    body: "The code and the design are public, so you can read how the masking works.",
-  },
+export const actions: {
+  pose: "mask" | "ask" | "restore";
+  label: "Mask" | "Ask" | "Restore";
+  split: number;
+  says: string;
+}[] = [
+  { pose: "mask", label: "Mask", split: 0, says: "Done. Three values are now tokens." },
+  { pose: "ask", label: "Ask", split: 0, says: "Who called? [PHONE_2C44D0] called about [CARD_B81E05]." },
+  { pose: "restore", label: "Restore", split: 100, says: "Restored for an officer. Reason logged: customer dispute." },
+];
+
+export const greeting = "Hi, I'm Lindung. Pick a step and watch.";
+
+export const preview = {
+  title: "One place for your documents",
+  body: "A preview of the screens being designed. The values shown are sample data.",
+  rows: [
+    ["Call notes, March", "Indexed", "7"],
+    ["Card dispute form", "Masked", "4"],
+    ["Scanned letter", "Needs review", "–"],
+  ],
+};
+
+export const dataHandling = {
+  title: "How your data is handled",
+  zones: [
+    {
+      title: "Stays in the trusted zone",
+      items: ["Your original files", "Real values, stored encrypted", "The record of who restored what"],
+    },
+    {
+      title: "Reaches the AI side",
+      items: ["Masked text only, to a local model by default", "Tokens such as [NRIC_7F3A91]", "Your question, with its values masked"],
+    },
+  ],
+};
+
+export const faq = [
+  { q: "What does Lindung detect?", a: "IDs, phone numbers, emails and card numbers. It does not detect everything, so review documents that matter." },
+  { q: "Which AI model does it use?", a: "Local models by default, so documents can stay on your own machine." },
+  { q: "Who can see real values?", a: "Only people with the right role, and each restore needs a written reason." },
+  { q: "Can I use it today?", a: "Not yet. The design is done and the app is being built in the open." },
 ];
 
 export const roadmap: { name: string; status: "done" | "planned" }[] = [
@@ -78,7 +103,14 @@ export function allCopy(): string {
     ...steps.flatMap((s) => [s.title, s.body]),
     example.before,
     example.after,
-    ...principles.flatMap((p) => [p.title, p.body]),
+    greeting,
+    ...actions.flatMap((a) => [a.label, a.says]),
+    preview.title,
+    preview.body,
+    ...preview.rows.flat(),
+    dataHandling.title,
+    ...dataHandling.zones.flatMap((z) => [z.title, ...z.items]),
+    ...faq.flatMap((f) => [f.q, f.a]),
     ...roadmap.map((r) => r.name),
   ].join("\n");
 }

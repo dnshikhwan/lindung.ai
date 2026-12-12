@@ -9,7 +9,7 @@ test("page has exactly one h1 and a main landmark with all sections", () => {
   expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
   const main = screen.getByRole("main");
   expect(main).toHaveAttribute("id", "main");
-  for (const name of ["How it works", "Principles", "Roadmap"]) {
+  for (const name of ["How it works", "How your data is handled", "Roadmap", "Questions"]) {
     expect(
       screen.getByRole("heading", { level: 2, name }),
     ).toBeInTheDocument();

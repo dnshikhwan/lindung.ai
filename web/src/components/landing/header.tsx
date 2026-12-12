@@ -21,11 +21,17 @@ export function Header() {
         </a>
 
         <nav aria-label="Main" className="flex items-center gap-1 sm:gap-2">
-          <a className={navLinkClass} href="#how-it-works">
+          <a className={`${navLinkClass} hidden md:inline`} href="#how-it-works">
             How it works
           </a>
-          <a className={navLinkClass} href="#roadmap">
+          <a className={`${navLinkClass} hidden md:inline`} href="#data">
+            Data handling
+          </a>
+          <a className={`${navLinkClass} hidden md:inline`} href="#roadmap">
             Roadmap
+          </a>
+          <a className={`${navLinkClass} hidden md:inline`} href="#faq">
+            Questions
           </a>
           <a
             className="hidden items-center gap-1 rounded-full border border-border bg-surface px-3.5 py-1.5 text-sm font-medium whitespace-nowrap text-foreground transition-colors hover:border-brand/50 hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:inline-flex"
