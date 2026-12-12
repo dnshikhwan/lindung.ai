@@ -1,6 +1,14 @@
+import { KeyRound, MessageSquareText, ScanLine } from "lucide-react";
+import { MaskingGateFigure } from "@/components/figures/gate/figure";
 import { example, steps } from "@/lib/content";
 
 const TOKEN = /(\[[A-Z]+_[0-9A-F]+\])/;
+
+const STEP_ICONS = {
+  Mask: ScanLine,
+  Ask: MessageSquareText,
+  Restore: KeyRound,
+};
 
 function Highlighted({ text }: { text: string }) {
   return (
@@ -9,7 +17,7 @@ function Highlighted({ text }: { text: string }) {
         TOKEN.test(part) ? (
           <mark
             key={i}
-            className="rounded bg-primary/15 px-1 font-semibold text-foreground"
+            className="rounded border border-brand-border bg-brand-soft px-1.5 py-0.5 font-semibold text-brand-soft-foreground"
           >
             {part}
           </mark>
@@ -22,23 +30,49 @@ function Highlighted({ text }: { text: string }) {
 }
 
 function MaskExample() {
-  const block = "rounded-lg border bg-muted/40 p-4";
-  const code = "block whitespace-pre-wrap break-words font-mono text-sm";
   return (
-    <div className="mt-8 grid gap-4 md:grid-cols-2">
-      <div role="group" aria-label="Before" className={block}>
-        <p className="mb-2 text-xs font-medium uppercase tracking-wide text-muted-foreground">
-          Before
-        </p>
-        <code className={code}>{example.before}</code>
+    <div className="mt-10 overflow-hidden rounded-2xl border border-border bg-card">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-surface px-5 py-3 font-mono text-xs text-muted-foreground">
+        <span>Before &amp; After substitution</span>
+        <span>Synthetic data only</span>
       </div>
-      <div role="group" aria-label="After" className={block}>
-        <p className="mb-2 text-xs font-medium uppercase tracking-wide text-muted-foreground">
-          After
-        </p>
-        <code className={code}>
-          <Highlighted text={example.after} />
-        </code>
+
+      <div className="grid divide-y divide-border md:grid-cols-2 md:divide-x md:divide-y-0">
+        <div
+          role="group"
+          aria-label="Before"
+          className="flex flex-col gap-3 p-5 sm:p-7"
+        >
+          <div className="flex items-center justify-between gap-2">
+            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              Before
+            </p>
+            <span className="rounded-full border border-exposed-border bg-exposed-soft px-2.5 py-0.5 font-mono text-[11px] font-medium text-exposed-foreground">
+              Raw input
+            </span>
+          </div>
+          <code className="block whitespace-pre-wrap break-words font-mono text-sm leading-7 text-foreground sm:text-[15px]">
+            {example.before}
+          </code>
+        </div>
+
+        <div
+          role="group"
+          aria-label="After"
+          className="flex flex-col gap-3 bg-surface/40 p-5 sm:p-7"
+        >
+          <div className="flex items-center justify-between gap-2">
+            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              After
+            </p>
+            <span className="rounded-full border border-brand-border bg-brand-soft px-2.5 py-0.5 font-mono text-[11px] font-medium text-brand-soft-foreground">
+              AI payload
+            </span>
+          </div>
+          <code className="block whitespace-pre-wrap break-words font-mono text-sm leading-7 text-foreground sm:text-[15px]">
+            <Highlighted text={example.after} />
+          </code>
+        </div>
       </div>
     </div>
   );
@@ -46,17 +80,51 @@ function MaskExample() {
 
 export function HowItWorks() {
   return (
-    <section id="how-it-works" className="mx-auto max-w-5xl scroll-mt-16 px-4 py-12">
-      <h2 className="text-2xl font-semibold tracking-tight">How it works</h2>
-      <ol className="mt-6 grid gap-6 md:grid-cols-3">
-        {steps.map((s, i) => (
-          <li key={s.title} className="rounded-lg border p-5">
-            <span className="text-sm text-muted-foreground">Step {i + 1}</span>
-            <h3 className="mt-1 text-lg font-semibold">{s.title}</h3>
-            <p className="mt-2 text-sm text-muted-foreground">{s.body}</p>
-          </li>
-        ))}
+    <section
+      id="how-it-works"
+      className="mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6 sm:py-24 lg:px-8"
+    >
+      <div className="flex flex-col gap-4">
+        <h2 className="text-3xl font-bold leading-tight tracking-[-0.03em] text-foreground sm:text-4xl">
+          How it works
+        </h2>
+        <p className="max-w-[60ch] text-base leading-relaxed text-muted-foreground sm:text-lg">
+          Three clear stages keep personal values inside your trusted zone while
+          letting an AI model work on the rest of the document.
+        </p>
+      </div>
+
+      <ol className="mt-10 grid divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card md:grid-cols-3 md:divide-x md:divide-y-0">
+        {steps.map((s, i) => {
+          const Icon = STEP_ICONS[s.title];
+          return (
+            <li
+              key={s.title}
+              className="flex flex-col gap-4 p-6 sm:p-8"
+            >
+              <div className="flex items-center justify-between">
+                <span className="inline-flex size-10 items-center justify-center rounded-xl border border-brand-border bg-brand-soft text-brand-soft-foreground">
+                  <Icon className="size-5" aria-hidden="true" />
+                </span>
+                <span className="font-mono text-xs font-semibold tabular-nums text-muted-foreground">
+                  0{i + 1}
+                </span>
+              </div>
+              <div className="flex flex-col gap-2">
+                <h3 className="text-xl font-bold tracking-[-0.02em] text-foreground">
+                  {s.title}
+                </h3>
+                <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
+                  {s.body}
+                </p>
+              </div>
+            </li>
+          );
+        })}
       </ol>
+
+      <MaskingGateFigure />
+
       <MaskExample />
     </section>
   );
