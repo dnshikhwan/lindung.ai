@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, type CSSProperties } from "react";
 import { Check, ChevronsLeftRight, FileText, ShieldCheck } from "lucide-react";
 
 const FIELDS = [
@@ -26,9 +26,10 @@ export function HeroStage() {
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-surface px-4 py-3 font-mono text-xs text-muted-foreground sm:px-6">
         <div className="flex items-center gap-2">
           <span className="size-2 rounded-full bg-brand" aria-hidden="true" />
-          <span>SYNTHETIC DATA · DRAG SLIDER TO COMPARE</span>
+          <span className="sm:hidden">SYNTHETIC DATA · SCROLL TO COMPARE</span>
+          <span className="hidden sm:inline">SYNTHETIC DATA · DRAG SLIDER TO COMPARE</span>
         </div>
-        <div className="flex items-center gap-3 tabular-nums">
+        <div className="hidden items-center gap-3 tabular-nums sm:flex">
           <button
             type="button"
             onClick={() => setSplit(100)}
@@ -49,7 +50,12 @@ export function HeroStage() {
 
       <div
         ref={frameRef}
+        role="group"
+        aria-label="Before and Masked cards"
+        tabIndex={0}
         onPointerDown={(e) => {
+          // Narrow screens stack the cards, so a touch there is a scroll.
+          if (window.matchMedia?.("(max-width: 639px)").matches) return;
           dragging.current = true;
           e.currentTarget.setPointerCapture(e.pointerId);
           updateFromClientX(e.clientX);
@@ -67,10 +73,10 @@ export function HeroStage() {
         onPointerCancel={() => {
           dragging.current = false;
         }}
-        className="relative grid cursor-ew-resize select-none touch-none"
+        className="relative flex max-h-[70svh] flex-col overflow-y-auto focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring sm:grid sm:max-h-none sm:cursor-ew-resize sm:touch-none sm:select-none sm:overflow-visible"
       >
         {/* Base layer: After (Masked) — visible on the right of the divider and by default without JS */}
-        <div className="col-start-1 row-start-1 flex flex-col justify-between gap-6 bg-background p-5 text-foreground sm:p-8 lg:p-10">
+        <div className="flex flex-col justify-between gap-6 sm:col-start-1 sm:row-start-1 bg-background p-5 text-foreground sm:p-8 lg:p-10">
           <div className="flex items-center justify-between gap-2 font-mono text-xs uppercase tracking-wider">
             <span className="inline-flex items-center gap-2 text-muted-foreground">
               <ShieldCheck className="size-4 text-brand" aria-hidden="true" />
@@ -121,9 +127,8 @@ export function HeroStage() {
 
         {/* Top clipped layer: Before (Raw) — revealed on the left 0..split% */}
         <div
-          aria-hidden={split === 0}
-          style={{ clipPath: `inset(0 ${100 - split}% 0 0)` }}
-          className="pointer-events-none col-start-1 row-start-1 flex flex-col justify-between gap-6 bg-surface-contrast p-5 text-surface-contrast-foreground sm:p-8 lg:p-10"
+          style={{ "--split-clip": `inset(0 ${100 - split}% 0 0)` } as CSSProperties}
+          className="order-first flex flex-col sm:[clip-path:var(--split-clip)] sm:pointer-events-none sm:col-start-1 sm:row-start-1 justify-between gap-6 bg-surface-contrast p-5 text-surface-contrast-foreground sm:p-8 lg:p-10"
         >
           <div className="flex items-center justify-between gap-2 font-mono text-xs uppercase tracking-wider">
             <span className="inline-flex items-center gap-2 text-surface-contrast-muted">
@@ -176,7 +181,7 @@ export function HeroStage() {
         <div
           aria-hidden="true"
           style={{ left: `${split}%` }}
-          className="pointer-events-none absolute inset-y-0 z-10 w-0.5 -translate-x-1/2 bg-brand"
+          className="pointer-events-none absolute inset-y-0 z-10 hidden w-0.5 -translate-x-1/2 bg-brand sm:block"
         >
           <div className="absolute left-1/2 top-1/2 flex size-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-background bg-brand text-brand-foreground shadow-md">
             <ChevronsLeftRight className="size-5" />
@@ -194,7 +199,7 @@ export function HeroStage() {
           onPointerDown={(e) => e.stopPropagation()}
           aria-label="Before and Masked comparison slider"
           aria-valuetext={`${split}% Before, ${100 - split}% Masked`}
-          className="sr-only focus:not-sr-only focus:absolute focus:left-1/2 focus:top-3 focus:z-20 focus:-translate-x-1/2 focus:rounded-full focus:bg-background focus:px-3 focus:py-1"
+          className="sr-only max-sm:hidden focus:not-sr-only focus:absolute focus:left-1/2 focus:top-3 focus:z-20 focus:-translate-x-1/2 focus:rounded-full focus:bg-background focus:px-3 focus:py-1"
         />
       </div>
     </div>
