@@ -1,0 +1,120 @@
+@import "../../iso/iso.css";
+
+/* Bind Anatomy's .iso tokens cleanly to Lindung.ai's light and .dark themes */
+.gate-wrap.iso {
+  --anatomy-page: var(--background);
+  --anatomy-card: var(--card);
+  --anatomy-paper: var(--card);
+  --anatomy-face: var(--surface);
+  --anatomy-top: oklch(0.995 0.002 250);
+  --anatomy-shade-0: oklch(0.84 0.01 250);
+  --anatomy-shade-1: oklch(0.88 0.009 250);
+  --anatomy-shade-2: oklch(0.92 0.007 250);
+  --anatomy-shade-3: oklch(0.955 0.005 250);
+  --anatomy-lit-top: var(--brand-soft);
+  --anatomy-lit-shade: var(--brand-soft);
+  --anatomy-hi: oklch(0.2 0.015 250);
+  --anatomy-mid: oklch(0.5 0.014 250);
+  --anatomy-lo: oklch(0.7 0.01 250);
+  --anatomy-faint: oklch(0.83 0.008 250);
+  --anatomy-lit: var(--brand);
+  --anatomy-red: var(--exposed-foreground);
+  --anatomy-text: var(--foreground);
+  --anatomy-strong: var(--foreground);
+  --anatomy-muted: var(--muted-foreground);
+  --anatomy-halo: oklch(0.55 0.01 250);
+  --anatomy-halo-opacity: 0.22;
+  --anatomy-dot: oklch(0.28 0.014 250);
+  --anatomy-mono: var(--font-mono);
+}
+
+.dark .gate-wrap.iso {
+  --anatomy-page: var(--background);
+  --anatomy-card: var(--card);
+  --anatomy-paper: var(--card);
+  --anatomy-face: oklch(0.21 0.015 250);
+  --anatomy-top: oklch(0.22 0.015 250);
+  --anatomy-shade-0: oklch(0.115 0.014 250);
+  --anatomy-shade-1: oklch(0.14 0.014 250);
+  --anatomy-shade-2: oklch(0.165 0.015 250);
+  --anatomy-shade-3: oklch(0.19 0.015 250);
+  --anatomy-lit-top: var(--brand-soft);
+  --anatomy-lit-shade: var(--brand-soft);
+  --anatomy-hi: oklch(0.88 0.008 250);
+  --anatomy-mid: oklch(0.54 0.012 250);
+  --anatomy-lo: oklch(0.35 0.014 250);
+  --anatomy-faint: oklch(0.26 0.014 250);
+  --anatomy-lit: var(--brand);
+  --anatomy-red: var(--exposed-foreground);
+  --anatomy-halo: oklch(0.05 0.01 250);
+  --anatomy-halo-opacity: 0.85;
+  --anatomy-dot: oklch(0.85 0.008 250);
+}
+
+.gate-wrap .iso-figure {
+  margin: 0;
+}
+
+.gate-wrap .iso-plate {
+  border-radius: 1rem;
+  box-shadow: 0 0 0 1px var(--border);
+}
+
+.gate-live {
+  cursor: ew-resize;
+  touch-action: pan-y;
+  outline: none;
+}
+
+.gate-live:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 6px;
+  border-radius: 0.5rem;
+}
+
+.gate-shadow {
+  opacity: 0.28;
+}
+
+.gate-slug .iso-top {
+  fill: var(--exposed-soft);
+}
+
+.gate-slug .iso-edge {
+  stroke: var(--exposed-border);
+}
+
+.gate-slug-text {
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.gate-slug-raw {
+  fill: var(--exposed-foreground);
+  opacity: 1;
+}
+
+.gate-slug-tok {
+  fill: var(--brand-soft-foreground);
+  opacity: 0;
+}
+
+.gate-slug[data-masked] .iso-top {
+  fill: var(--brand-soft);
+}
+
+.gate-slug[data-masked] .iso-edge {
+  stroke: var(--brand);
+}
+
+.gate-slug[data-masked] .gate-slug-raw {
+  opacity: 0;
+}
+
+.gate-slug[data-masked] .gate-slug-tok {
+  opacity: 1;
+}
+
+.gate-needle {
+  stroke-width: 1.25px;
+}

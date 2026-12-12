@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { expect, test } from "vitest";
 import { Header } from "@/components/landing/header";
 import { Hero } from "@/components/landing/hero";
@@ -15,6 +15,23 @@ test("Hero links to the GitHub repo", () => {
   render(<Hero />);
   const link = screen.getByRole("link", { name: "View on GitHub" });
   expect(link).toHaveAttribute("href", GITHUB_URL);
+});
+
+test("Hero comparison slider splits between Before and Masked views", () => {
+  render(<Hero />);
+
+  const slider = screen.getByRole("slider", {
+    name: "Before and Masked comparison slider",
+  });
+  expect(slider).toHaveValue("50");
+  expect(screen.getAllByText("[NRIC_7F3A91]").length).toBeGreaterThan(0);
+  expect(screen.getAllByText("900101-14-5678").length).toBeGreaterThan(0);
+
+  fireEvent.change(slider, { target: { value: "0" } });
+  expect(slider).toHaveValue("0");
+
+  fireEvent.change(slider, { target: { value: "100" } });
+  expect(slider).toHaveValue("100");
 });
 
 test("Header has nav links and a theme toggle", () => {

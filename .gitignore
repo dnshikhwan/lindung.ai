@@ -1,4 +1,7 @@
 .superpowers/
+.impeccable/config.local.json
+.impeccable/review/
+.impeccable/mocks/
 web/node_modules
 web/.next
 web/out

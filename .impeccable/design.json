@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T10:39:00+08:00",
+  "title": "Design System: Lindung.ai",
+  "extensions": {
+    "colorMeta": {
+      "shield-viridian": {
+        "role": "primary",
+        "displayName": "Shield Viridian",
+        "canonical": "oklch(0.45 0.125 166)",
+        "tonalRamp": [
+          "oklch(0.18 0.04 166)",
+          "oklch(0.28 0.085 166)",
+          "oklch(0.38 0.11 166)",
+          "oklch(0.45 0.125 166)",
+          "oklch(0.58 0.14 166)",
+          "oklch(0.76 0.145 166)",
+          "oklch(0.88 0.105 166)",
+          "oklch(0.95 0.03 166)"
+        ]
+      },
+      "exposure-amber-text": {
+        "role": "semantic-exposure",
+        "displayName": "Exposure Amber",
+        "canonical": "oklch(0.41 0.12 42)",
+        "tonalRamp": [
+          "oklch(0.24 0.05 45)",
+          "oklch(0.35 0.10 42)",
+          "oklch(0.41 0.12 42)",
+          "oklch(0.52 0.11 50)",
+          "oklch(0.66 0.12 52)",
+          "oklch(0.76 0.11 48)",
+          "oklch(0.85 0.12 62)",
+          "oklch(0.95 0.04 55)"
+        ]
+      },
+      "obsidian-slate": {
+        "role": "neutral",
+        "displayName": "Obsidian Slate",
+        "canonical": "oklch(0.125 0.014 250)",
+        "tonalRamp": [
+          "oklch(0.125 0.014 250)",
+          "oklch(0.168 0.015 250)",
+          "oklch(0.26 0.014 250)",
+          "oklch(0.46 0.014 250)",
+          "oklch(0.71 0.012 250)",
+          "oklch(0.895 0.008 250)",
+          "oklch(0.965 0.006 250)",
+          "oklch(0.992 0.003 250)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Single hero h1 statement." },
+      "headline": { "displayName": "Headline", "purpose": "Section h2 headings." },
+      "title": { "displayName": "Title", "purpose": "Step and principle h3 headings." },
+      "body": { "displayName": "Body", "purpose": "Section prose and explanations." },
+      "mono": { "displayName": "Mono Data", "purpose": "Tokens, payloads, and counters." }
+    },
+    "shadows": [
+      {
+        "name": "stage-lift",
+        "value": "0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)",
+        "purpose": "Used exclusively on the flagship HeroStage product frame."
+      }
+    ],
+    "motion": [
+      {
+        "name": "color-shift",
+        "value": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Segmented stage toggle and link hover transitions; disabled under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Action Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Single primary call to action linking to the GitHub repository.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">View on GitHub</a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 8px; background: oklch(0.45 0.125 166); color: oklch(0.99 0.004 166); border-radius: 9999px; padding: 14px 28px; font-weight: 600; font-size: 16px; text-decoration: none; } .ds-btn-primary:hover { opacity: 0.9; }"
+    },
+    {
+      "name": "Masked Token Chip",
+      "kind": "chip",
+      "refersTo": "token-chip",
+      "description": "Inline highlight for substituted [TYPE_HEX] tokens in AI payloads.",
+      "html": "<mark class=\"ds-token\">[NRIC_7F3A91]</mark>",
+      "css": ".ds-token { background: oklch(0.94 0.032 166); color: oklch(0.28 0.085 166); border: 1px solid oklch(0.78 0.08 166); border-radius: 6px; padding: 2px 6px; font-family: monospace; font-weight: 600; }"
+    },
+    {
+      "name": "Exposed Field Chip",
+      "kind": "chip",
+      "refersTo": "exposed-chip",
+      "description": "Inline highlight for raw personal data values before masking.",
+      "html": "<span class=\"ds-exposed\">900101-14-5678</span>",
+      "css": ".ds-exposed { background: oklch(0.95 0.04 55); color: oklch(0.41 0.12 42); border: 1px solid oklch(0.76 0.11 48); border-radius: 6px; padding: 2px 6px; font-family: monospace; font-weight: 600; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Signal Band",
+    "overview": "Lindung.ai uses alternating high-contrast architectural bands to make the boundary between raw personal data and masked AI payloads unmistakable at a glance. Every surface earns its contrast through typography, crisp 1px structural borders, and semantic color discipline rather than decorative gradients, glassmorphism, or generic security clichés.",
+    "keyCharacteristics": [
+      "Full-bleed alternating dark and light Signal Bands that pace the page without repetitive card stacks.",
+      "One unified Shield Viridian brand/protected accent (166deg OKLCH) and one Exposure Amber semantic cue (42deg OKLCH) for raw data.",
+      "Self-hosted Host Grotesk display/body typography paired with JetBrains Mono strictly for tokens, code, and status telemetry.",
+      "Zero external network requests, full prefers-reduced-motion compliance, and complete static readability with JavaScript disabled."
+    ],
+    "rules": [
+      {
+        "name": "The One-Hue Protection Rule",
+        "body": "Shield Viridian always means protected, masked, or primary action; Exposure Amber always means raw personal data. Never mix hues or use decorative accent colors.",
+        "section": "colors"
+      },
+      {
+        "name": "The Inverted Contrast Rule",
+        "body": "When a component sits on --surface-contrast, it must use contrast-matched semantic tokens (--surface-contrast-*, --contrast-exposed-*) so contrast holds >= 4.5:1 in both light and dark modes.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do use semantic CSS variables (bg-brand, bg-surface-contrast, text-muted-foreground) for every color so light and dark themes stay contrast-verified.",
+      "Do keep JetBrains Mono strictly for tokens, document payloads, and tabular counters.",
+      "Do pair every status color with an explicit text label (Done, Planned, Masked, Exposed).",
+      "Do wrap all code/token payloads with whitespace-pre-wrap break-words so 360px viewports never scroll horizontally."
+    ],
+    "donts": [
+      "Don't add eyebrow kickers above section headings or decorative purple/neon gradients.",
+      "Don't introduce external fonts, CDNs, analytics, or remote image URLs.",
+      "Don't use forbidden marketing words (demo, try it, secure, compliant, certified outside the footer line, trusted by, in development, guarantee) or claim name detection."
+    ]
+  }
+}

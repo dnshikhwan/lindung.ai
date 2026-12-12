@@ -1,28 +1,40 @@
+import { ArrowUpRight } from "lucide-react";
+import { BrandMark } from "@/components/landing/brand-mark";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { GITHUB_URL } from "@/lib/content";
 
-const linkClass =
-  "rounded-md px-2 py-1 text-sm whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring";
+const navLinkClass =
+  "rounded-full px-3 py-1.5 text-sm font-medium whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-10 border-b bg-background/80 backdrop-blur">
-      <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-4">
-        <span className="font-semibold tracking-tight">Lindung.ai</span>
-        <nav aria-label="Main" className="flex items-center gap-1">
-          <a className={linkClass} href="#how-it-works">
+    <header className="sticky top-0 z-20 border-b border-border/80 bg-background/85 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+        <a
+          href="#main"
+          className="flex items-center gap-2.5 rounded-md font-bold tracking-[-0.025em] text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        >
+          <BrandMark className="size-6 sm:size-7" />
+          <span className="text-base sm:text-lg">
+            Lindung<span className="text-brand">.ai</span>
+          </span>
+        </a>
+
+        <nav aria-label="Main" className="flex items-center gap-1 sm:gap-2">
+          <a className={navLinkClass} href="#how-it-works">
             How it works
           </a>
-          <a className={linkClass} href="#roadmap">
+          <a className={navLinkClass} href="#roadmap">
             Roadmap
           </a>
           <a
-            className={`${linkClass} hidden sm:inline-block`}
+            className="hidden items-center gap-1 rounded-full border border-border bg-surface px-3.5 py-1.5 text-sm font-medium whitespace-nowrap text-foreground transition-colors hover:border-brand/50 hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:inline-flex"
             href={GITHUB_URL}
             target="_blank"
             rel="noreferrer"
           >
             GitHub
+            <ArrowUpRight className="size-3.5" aria-hidden="true" />
           </a>
           <ThemeToggle />
         </nav>
