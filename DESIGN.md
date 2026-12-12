@@ -1,11 +1,11 @@
 ---
 name: Lindung.ai
-description: Flagship banded privacy-layer design system in Shield Viridian, Slate Obsidian, and Warm Amber.
+description: Flagship banded privacy-layer design system in Shield Indigo, Slate Obsidian, and Warm Amber.
 colors:
-  shield-viridian: "oklch(0.45 0.125 166)"
-  shield-viridian-dark: "oklch(0.76 0.145 166)"
-  shield-viridian-soft: "oklch(0.94 0.032 166)"
-  shield-viridian-soft-dark: "oklch(0.24 0.055 166)"
+  shield-indigo: "oklch(0.47 0.18 275)"
+  shield-indigo-dark: "oklch(0.74 0.13 275)"
+  shield-indigo-soft: "oklch(0.945 0.03 275)"
+  shield-indigo-soft-dark: "oklch(0.25 0.06 275)"
   exposure-amber-soft: "oklch(0.95 0.04 55)"
   exposure-amber-text: "oklch(0.41 0.12 42)"
   gallery-white: "oklch(0.992 0.003 250)"
@@ -53,13 +53,13 @@ spacing:
   card-p: "2rem"
 components:
   button-primary:
-    backgroundColor: "{colors.shield-viridian}"
+    backgroundColor: "{colors.shield-indigo}"
     textColor: "{colors.gallery-white}"
     rounded: "{rounded.full}"
     padding: "14px 28px"
   token-chip:
-    backgroundColor: "{colors.shield-viridian-soft}"
-    textColor: "{colors.shield-viridian}"
+    backgroundColor: "{colors.shield-indigo-soft}"
+    textColor: "{colors.shield-indigo}"
     rounded: "{rounded.sm}"
     padding: "2px 6px"
   exposed-chip:
@@ -73,14 +73,14 @@ components:
 
 <!-- impeccable:design-map -->
 Name: Lindung.ai
-Colors: primary: shield-viridian oklch(0.45 0.125 166); neutral: obsidian-slate oklch(0.125 0.014 250); semantic-exposure: exposure-amber-text oklch(0.41 0.12 42)
+Colors: primary: shield-indigo oklch(0.47 0.18 275); neutral: obsidian-slate oklch(0.125 0.014 250); semantic-exposure: exposure-amber-text oklch(0.41 0.12 42)
 Fonts: Host Grotesk (display, headline, title, body); JetBrains Mono (mono)
 Type sizes: display 4.5rem, headline 2.25rem, title 1.25rem, body 1.125rem, mono 0.9375rem
 Spacing: section-y 6rem, container-x 2rem, card-p 2rem
 Radius: sm 0.45rem, md 0.6rem, lg 0.75rem, xl 1.05rem, full 9999px
 North Star: "Signal Band"
 Rules:
-- The One-Hue Protection Rule. Shield Viridian always means protected, masked, or primary action; Exposure Amber always means raw personal data.
+- The One-Hue Protection Rule. Shield Indigo always means protected, masked, or primary action; Exposure Amber always means raw personal data.
 - The Inverted Contrast Rule. When a component sits on `--surface-contrast`, it must use contrast-matched semantic tokens (`--surface-contrast-*`, `--contrast-exposed-*`) so contrast holds >= 4.5:1 in both light and dark modes.
 Don't:
 - Don't add eyebrow kickers above section headings or decorative purple/neon gradients.
@@ -93,3 +93,7 @@ Do:
 - Do wrap all code/token payloads with `whitespace-pre-wrap break-words` so `360px` viewports never scroll horizontally.
 Components (6): BrandMark, Primary Action Button, HeroStage (Signature Component), Engineering Timeline (Roadmap), Masked Token Chip, Exposed Field Chip
 Full: .impeccable/design-full.md (read a section when you need its detail)
+
+## Character: Perisai
+
+A shield with a face, and the brand mark. In the landing hero it acts out Mask, Ask and Restore and drives the Before/Masked comparison. Flat shapes with a dark outline, a brand-coloured shield and a cream face. Motion stops under `prefers-reduced-motion`.

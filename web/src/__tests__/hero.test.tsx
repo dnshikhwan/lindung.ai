@@ -1,8 +1,8 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import { expect, test } from "vitest";
+import { expect, test, vi } from "vitest";
 import { Header } from "@/components/landing/header";
 import { Hero } from "@/components/landing/hero";
-import { GITHUB_URL, hero } from "@/lib/content";
+import { actions, hero } from "@/lib/content";
 
 test("Hero renders one h1 with the headline", () => {
   render(<Hero />);
@@ -11,10 +11,11 @@ test("Hero renders one h1 with the headline", () => {
   expect(h1s[0]).toHaveTextContent(hero.headline);
 });
 
-test("Hero links to the GitHub repo", () => {
+test("Hero primary CTA links to Sign up and does not link to GitHub", () => {
   render(<Hero />);
-  const link = screen.getByRole("link", { name: "View on GitHub" });
-  expect(link).toHaveAttribute("href", GITHUB_URL);
+  const link = screen.getByRole("link", { name: "Sign up" });
+  expect(link).toHaveAttribute("href", "/signup");
+  expect(screen.queryByRole("link", { name: /github/i })).not.toBeInTheDocument();
 });
 
 test("Hero comparison slider splits between Before and Masked views", () => {
@@ -34,19 +35,51 @@ test("Hero comparison slider splits between Before and Masked views", () => {
   expect(slider).toHaveValue("100");
 });
 
-test("Header has nav links and a theme toggle", () => {
+test("Mask, Ask and Restore drive the comparison and the character's message", () => {
+  render(<Hero />);
+  const slider = screen.getByRole("slider");
+  for (const [i, value] of [
+    ["mask", "0"],
+    ["restore", "100"],
+    ["ask", "0"],
+  ] as const) {
+    const action = actions.find((a) => a.pose === i)!;
+    fireEvent.click(screen.getByRole("button", { name: action.label }));
+    expect(slider).toHaveValue(value);
+    expect(screen.getByText(action.says)).toBeInTheDocument();
+  }
+});
+
+test("Header has Log in and Sign up visible at 360px, no GitHub link, and a theme toggle", () => {
   render(<Header />);
-  expect(screen.getByRole("link", { name: "How it works" })).toHaveAttribute(
-    "href",
-    "#how-it-works",
-  );
-  expect(screen.getByRole("link", { name: "Roadmap" })).toHaveAttribute(
-    "href",
-    "#roadmap",
-  );
-  expect(screen.getByRole("link", { name: "GitHub" })).toHaveAttribute(
-    "href",
-    GITHUB_URL,
-  );
+  const howItWorks = screen.getByRole("link", { name: "How it works" });
+  expect(howItWorks).toHaveAttribute("href", "#how-it-works");
+  expect(howItWorks.className).toMatch(/\bhidden\b/);
+
+  const roadmapLink = screen.getByRole("link", { name: "Roadmap" });
+  expect(roadmapLink).toHaveAttribute("href", "#roadmap");
+  expect(roadmapLink.className).toMatch(/\bhidden\b/);
+
+  const loginLink = screen.getByRole("link", { name: "Log in" });
+  expect(loginLink).toHaveAttribute("href", "/login");
+  expect(loginLink.className).not.toMatch(/\bhidden\b/);
+
+  const signupLink = screen.getByRole("link", { name: "Sign up" });
+  expect(signupLink).toHaveAttribute("href", "/signup");
+  expect(signupLink.className).not.toMatch(/\bhidden\b/);
+
+  expect(screen.queryByRole("link", { name: /github/i })).not.toBeInTheDocument();
   expect(screen.getByRole("button", { name: "Toggle theme" })).toBeInTheDocument();
+});
+
+test("On narrow screens a touch scrolls the cards without moving the split", () => {
+  vi.stubGlobal("matchMedia", () => ({ matches: true }));
+  render(<Hero />);
+  const frame = screen.getByRole("group", { name: "Before and Masked cards" });
+  frame.setPointerCapture = () => {};
+  frame.getBoundingClientRect = () => ({ left: 0, width: 100 }) as DOMRect;
+
+  fireEvent.pointerDown(frame, { clientX: 0, pointerId: 1 });
+  expect(screen.getByRole("slider")).toHaveValue("50");
+  vi.unstubAllGlobals();
 });

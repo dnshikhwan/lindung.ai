@@ -1,15 +1,8 @@
 import { render, screen, within } from "@testing-library/react";
 import { expect, test } from "vitest";
 import { Footer } from "@/components/landing/footer";
-import { Principles } from "@/components/landing/principles";
 import { Roadmap } from "@/components/landing/roadmap";
 import { FOOTER_NOTE, GITHUB_URL } from "@/lib/content";
-
-test("Principles renders four items", () => {
-  render(<Principles />);
-  const list = screen.getByRole("list");
-  expect(within(list).getAllByRole("listitem")).toHaveLength(4);
-});
 
 test("Roadmap shows one Done and seven Planned as text", () => {
   const { container } = render(<Roadmap />);

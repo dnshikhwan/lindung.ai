@@ -1,8 +1,10 @@
+import { AppPreview } from "@/components/landing/app-preview";
+import { DataHandling } from "@/components/landing/data-handling";
+import { Faq } from "@/components/landing/faq";
 import { Footer } from "@/components/landing/footer";
 import { Header } from "@/components/landing/header";
 import { Hero } from "@/components/landing/hero";
 import { HowItWorks } from "@/components/landing/how-it-works";
-import { Principles } from "@/components/landing/principles";
 import { Problem } from "@/components/landing/problem";
 import { Roadmap } from "@/components/landing/roadmap";
 
@@ -14,8 +16,10 @@ export default function Home() {
         <Hero />
         <Problem />
         <HowItWorks />
-        <Principles />
+        <AppPreview />
+        <DataHandling />
         <Roadmap />
+        <Faq />
       </main>
       <Footer />
     </>

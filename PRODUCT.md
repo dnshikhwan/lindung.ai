@@ -12,7 +12,7 @@ Anyone who wants to use AI assistants on real documents (customer records, case 
 
 ## Product Purpose
 
-Lindung.ai is an open-source privacy layer that sits between your documents and AI models. It replaces IDs, phone numbers, emails, and card numbers with deterministic-format tokens before an AI model sees anything, lets the AI answer questions and summarise on masked text, and lets authorised people restore real values afterwards with a recorded reason in an audit log. The landing page exists to make a visitor understand what Lindung.ai does and how in under a minute, framed with flagship SaaS marketing clarity and craft, leading to a single action: **View on GitHub**.
+Lindung.ai is an open-source privacy layer that sits between your documents and AI models. It replaces IDs, phone numbers, emails, and card numbers with deterministic-format tokens before an AI model sees anything, lets the AI answer questions and summarise on masked text, and lets authorised people restore real values afterwards with a recorded reason in an audit log. The landing page exists to make a visitor understand what Lindung.ai does and how in under a minute, framed with flagship SaaS marketing clarity and craft, leading to **Sign up** (`/signup`) — with **Log in** (`/login`) in the header and **GitHub** in the footer.
 
 ## Positioning
 
@@ -26,7 +26,7 @@ Visitors arrive via GitHub, developer/tech sharing, or direct link on desktop (1
 
 - Static export (`output: "export"` in Next.js App Router, Tailwind CSS v4, shadcn/ui Base UI `base-nova`, `next-themes`, `lucide-react`).
 - Zero server code, forms, waitlists, analytics, cookies, or third-party network requests (no Google Fonts, CDNs, or external images; verified by `node scripts/check-static-output.mjs out`).
-- Single CTA: **View on GitHub** (`https://github.com/dnshikhwan/lindung.ai`).
+- Primary CTA: **Sign up** (`/signup`), with **Log in** (`/login`) in the header and **GitHub** (`https://github.com/dnshikhwan/lindung.ai`) in the footer.
 - Forbidden words in visible copy (test-enforced, case-insensitive): `demo`, `try it`, `secure`, `compliant`, `certified` (except in the exact footer line), `trusted by`, `in development`, `guarantee`.
 - Must not claim name detection; detected types are strictly IDs, phone numbers, emails, and card numbers.
 - Exact footer honesty line: `Open source. Synthetic data only. Not a certified product.`
@@ -37,6 +37,7 @@ Visitors arrive via GitHub, developer/tech sharing, or direct link on desktop (1
 ## Brand Commitments
 
 - Name: **Lindung.ai** ("Lindung" means protect/shelter).
+- Character and mark: Perisai, a shield with a face. Brand colour: indigo; amber means raw personal data.
 - Craft bar: flagship SaaS marketing polish (Vercel, Spotify, Netflix level of visual authority and rhythm), open to distinct visual worlds.
 - Light and dark mode required, defaulting to system preference.
 
@@ -44,7 +45,7 @@ Visitors arrive via GitHub, developer/tech sharing, or direct link on desktop (1
 
 - Product and landing page specs: `docs/superpowers/specs/2026-12-12-landing-page-design.md`, `docs/superpowers/plans/2026-12-12-landing-page.md`.
 - Verified copy module and automated test suite: `web/src/lib/content.ts`, `web/src/__tests__/*.test.ts(x)`.
-- Absences not to fabricate: no live runnable product, no real customer logos, no testimonials, no usage metrics, no certifications, no compliance claims.
+- Absences not to fabricate: no live backend product (the clickable app prototype runs on synthetic sample data only), no real customer logos, no testimonials, no usage metrics, no certifications, no compliance claims.
 
 ## Product Principles
 

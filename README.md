@@ -4,7 +4,7 @@
 
 Documents and questions pass through a masking layer before they reach a language model. The LLM and the vector store only ever see tokens such as `[NRIC_7F3A91]`, never the real values. Authorised staff can restore real values, and every access is audited.
 
-> **Status: design phase.** The architecture is written and approved; no code has been built yet. See the [design doc](docs/superpowers/specs/2026-12-12-lindung-ai-design.md).
+> **Status: design phase + static app prototype.** The architecture is written and approved, and a clickable frontend prototype on synthetic sample data lives in `web/`. Backend services are not built yet. See the [design doc](docs/superpowers/specs/2026-12-12-lindung-ai-design.md).
 >
 > **This is a portfolio and learning project, not a certified or production system.** It makes no claim of PDPA or BNM compliance. It uses synthetic data only. Do not put real customer data into it.
 
@@ -52,9 +52,9 @@ Questions use a direct REST call instead of Kafka: the question is masked, answe
 - Local LLMs and vision models are slower and weaker than hosted ones.
 - Docling and the VLM are heavy on a laptop. The VLM step is optional.
 
-## Landing page
+## Landing page and app prototype
 
-A static Next.js page lives in `web/` (Tailwind and shadcn/ui, no analytics, cookies or third-party requests).
+A static Next.js landing page and clickable sample-data app prototype (`/signup`, `/login`, `/app/*`) live in `web/` (Tailwind and shadcn/ui, no analytics, cookies or third-party requests).
 
 ```bash
 cd web
