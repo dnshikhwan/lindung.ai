@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowUpRight, FileText, LogIn, MessageSquare } from "lucide-react";
+import { ArrowLeft, LogIn } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Agent } from "@/components/landing/agent";
@@ -6,28 +6,12 @@ import { BrandMark } from "@/components/landing/brand-mark";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "404 — Page not found — Lindung.ai",
   description: "The requested page could not be found in Lindung.ai.",
 };
-
-const QUICK_ROUTES = [
-  {
-    href: "/app/documents",
-    label: "Documents",
-    path: "/app/documents",
-    icon: FileText,
-  },
-  {
-    href: "/app/chat",
-    label: "Chat",
-    path: "/app/chat",
-    icon: MessageSquare,
-  },
-] as const;
 
 export default function NotFound() {
   return (
@@ -49,7 +33,7 @@ export default function NotFound() {
 
       <main
         id="main"
-        className="mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center gap-10 px-4 py-12 sm:gap-12 sm:px-6 sm:py-20"
+        className="mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center px-4 py-12 sm:px-6 sm:py-20"
       >
         <section className="flex w-full flex-col items-center gap-6 text-center">
           <div className="flex items-center justify-center gap-2 sm:gap-5">
@@ -117,54 +101,6 @@ export default function NotFound() {
               <LogIn className="size-4" aria-hidden="true" />
               Log in
             </Link>
-          </div>
-        </section>
-
-        <section
-          aria-label="Available workspace routes"
-          className="w-full max-w-2xl rounded-2xl border border-surface-contrast-border bg-surface-contrast p-5 text-surface-contrast-foreground sm:p-6"
-        >
-          <div className="flex flex-wrap items-center justify-between gap-2 pb-4">
-            <span className="text-sm font-semibold text-surface-contrast-foreground">
-              Looking for the workspace?
-            </span>
-            <span className="font-mono text-xs whitespace-pre-wrap break-words text-surface-contrast-muted">
-              Status: 404 Not found
-            </span>
-          </div>
-
-          <Separator className="bg-surface-contrast-border" />
-
-          <div className="grid grid-cols-1 gap-3 pt-4 sm:grid-cols-2">
-            {QUICK_ROUTES.map((route) => {
-              const Icon = route.icon;
-              return (
-                <Link
-                  key={route.href}
-                  href={route.href}
-                  className="group flex items-center justify-between gap-3 rounded-xl border border-surface-contrast-border bg-surface-contrast-card px-4 py-3 text-left transition-colors hover:border-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-                >
-                  <div className="flex min-w-0 items-center gap-3">
-                    <Icon
-                      className="size-4 shrink-0 text-brand"
-                      aria-hidden="true"
-                    />
-                    <div className="flex min-w-0 flex-col">
-                      <span className="text-sm font-semibold text-surface-contrast-foreground">
-                        {route.label}
-                      </span>
-                      <span className="font-mono text-xs whitespace-pre-wrap break-words text-surface-contrast-muted">
-                        {route.path}
-                      </span>
-                    </div>
-                  </div>
-                  <ArrowUpRight
-                    className="size-4 shrink-0 text-surface-contrast-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-surface-contrast-foreground"
-                    aria-hidden="true"
-                  />
-                </Link>
-              );
-            })}
           </div>
         </section>
       </main>
