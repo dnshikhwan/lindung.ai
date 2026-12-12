@@ -1,23 +1,33 @@
-import { ArrowLeft, LogIn } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, FileText, LogIn, MessageSquare } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Agent } from "@/components/landing/agent";
 import { BrandMark } from "@/components/landing/brand-mark";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-} from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "404 — Page not found — Lindung.ai",
   description: "The requested page could not be found in Lindung.ai.",
 };
+
+const QUICK_ROUTES = [
+  {
+    href: "/app/documents",
+    label: "Documents",
+    path: "/app/documents",
+    icon: FileText,
+  },
+  {
+    href: "/app/chat",
+    label: "Chat",
+    path: "/app/chat",
+    icon: MessageSquare,
+  },
+] as const;
 
 export default function NotFound() {
   return (
@@ -39,65 +49,124 @@ export default function NotFound() {
 
       <main
         id="main"
-        className="flex flex-1 items-center justify-center px-4 py-12 sm:px-6 sm:py-16"
+        className="mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center gap-10 px-4 py-12 sm:gap-12 sm:px-6 sm:py-20"
       >
-        <Card className="w-full max-w-lg [--card-spacing:--spacing(5)] sm:[--card-spacing:--spacing(6)]">
-          <CardHeader className="gap-4">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex size-11 items-center justify-center rounded-xl border border-border bg-surface">
-                <BrandMark className="size-7" />
-              </div>
+        <section className="flex w-full flex-col items-center gap-6 text-center">
+          <div className="flex items-center justify-center gap-2 sm:gap-5">
+            <span
+              aria-hidden="true"
+              className="font-mono text-[4.5rem] leading-none font-bold tracking-[-0.05em] tabular-nums text-brand select-none sm:text-[8rem]"
+            >
+              4
+            </span>
+            <div className="w-28 shrink-0 sm:w-44">
+              <Agent pose="ask" />
+            </div>
+            <span
+              aria-hidden="true"
+              className="font-mono text-[4.5rem] leading-none font-bold tracking-[-0.05em] tabular-nums text-brand select-none sm:text-[8rem]"
+            >
+              4
+            </span>
+          </div>
+
+          <div className="flex flex-col items-center gap-3">
+            <div className="flex flex-wrap items-center justify-center gap-2">
               <Badge
                 variant="outline"
                 className="border-brand-border bg-brand-soft font-mono text-xs font-semibold tabular-nums text-brand-soft-foreground"
               >
                 [ROUTE_404]
               </Badge>
-            </div>
-
-            <div className="flex flex-col gap-2">
-              <h1 className="font-heading text-2xl leading-[1.15] font-bold tracking-[-0.03em] text-foreground sm:text-3xl">
-                Page not found
-              </h1>
-              <CardDescription className="max-w-[50ch] text-sm leading-relaxed sm:text-base">
-                This address does not match any page in Lindung.ai. Return to
-                the home page or sign in to continue in the workspace.
-              </CardDescription>
-            </div>
-          </CardHeader>
-
-          <CardContent>
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-surface/60 px-4 py-3 text-sm">
-              <span className="text-muted-foreground">Status</span>
-              <span className="inline-flex items-center gap-2 whitespace-pre-wrap break-words">
-                <span className="font-mono text-xs font-semibold tabular-nums text-foreground">
-                  404
-                </span>
-                <span className="text-muted-foreground">Not found</span>
+              <span className="font-mono text-xs font-semibold tabular-nums text-muted-foreground">
+                404
+              </span>
+              <span className="text-xs font-medium text-muted-foreground">
+                Not found
               </span>
             </div>
-          </CardContent>
 
-          <CardFooter className="flex flex-col gap-3 sm:flex-row sm:items-center">
+            <h1 className="font-heading text-3xl leading-[1.1] font-bold tracking-[-0.03em] text-balance text-foreground sm:text-5xl">
+              Page not found
+            </h1>
+
+            <p className="max-w-[50ch] text-base leading-[1.6] text-pretty text-muted-foreground sm:text-lg">
+              Perisai checked behind the shield, but nothing lives at this
+              address. Return home or sign in to continue in the workspace.
+            </p>
+          </div>
+
+          <div className="flex w-full flex-col justify-center gap-3 pt-1 sm:w-auto sm:flex-row">
             <Link
               href="/"
-              className={cn(buttonVariants(), "h-10 w-full px-5 sm:w-auto")}
+              className={cn(
+                buttonVariants({ variant: "default" }),
+                "h-auto gap-2 rounded-full bg-brand px-7 py-3 text-base font-semibold text-brand-foreground hover:bg-brand/90",
+              )}
             >
-              <ArrowLeft data-icon="inline-start" aria-hidden="true" />
+              <ArrowLeft className="size-4" aria-hidden="true" />
               Back to home
             </Link>
             <Link
               href="/login"
               className={cn(
                 buttonVariants({ variant: "outline" }),
-                "h-10 w-full px-5 sm:w-auto",
+                "h-auto gap-2 rounded-full px-7 py-3 text-base font-semibold hover:border-brand",
               )}
             >
-              <LogIn data-icon="inline-start" aria-hidden="true" />
+              <LogIn className="size-4" aria-hidden="true" />
               Log in
             </Link>
-          </CardFooter>
-        </Card>
+          </div>
+        </section>
+
+        <section
+          aria-label="Available workspace routes"
+          className="w-full max-w-2xl rounded-2xl border border-surface-contrast-border bg-surface-contrast p-5 text-surface-contrast-foreground sm:p-6"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-4">
+            <span className="text-sm font-semibold text-surface-contrast-foreground">
+              Looking for the workspace?
+            </span>
+            <span className="font-mono text-xs whitespace-pre-wrap break-words text-surface-contrast-muted">
+              Status: 404 Not found
+            </span>
+          </div>
+
+          <Separator className="bg-surface-contrast-border" />
+
+          <div className="grid grid-cols-1 gap-3 pt-4 sm:grid-cols-2">
+            {QUICK_ROUTES.map((route) => {
+              const Icon = route.icon;
+              return (
+                <Link
+                  key={route.href}
+                  href={route.href}
+                  className="group flex items-center justify-between gap-3 rounded-xl border border-surface-contrast-border bg-surface-contrast-card px-4 py-3 text-left transition-colors hover:border-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                >
+                  <div className="flex min-w-0 items-center gap-3">
+                    <Icon
+                      className="size-4 shrink-0 text-brand"
+                      aria-hidden="true"
+                    />
+                    <div className="flex min-w-0 flex-col">
+                      <span className="text-sm font-semibold text-surface-contrast-foreground">
+                        {route.label}
+                      </span>
+                      <span className="font-mono text-xs whitespace-pre-wrap break-words text-surface-contrast-muted">
+                        {route.path}
+                      </span>
+                    </div>
+                  </div>
+                  <ArrowUpRight
+                    className="size-4 shrink-0 text-surface-contrast-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-surface-contrast-foreground"
+                    aria-hidden="true"
+                  />
+                </Link>
+              );
+            })}
+          </div>
+        </section>
       </main>
     </div>
   );
