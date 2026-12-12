@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type CSSProperties } from "react";
+import { useRef, type CSSProperties } from "react";
 import { Check, ChevronsLeftRight, FileText, ShieldCheck } from "lucide-react";
 
 const FIELDS = [
@@ -9,8 +9,7 @@ const FIELDS = [
   { label: "Card", raw: "4111 1111 1111 1111", token: "[CARD_B81E05]" },
 ] as const;
 
-export function HeroStage() {
-  const [split, setSplit] = useState(50);
+export function HeroStage({ split, onSplit: setSplit }: { split: number; onSplit: (n: number) => void }) {
   const dragging = useRef(false);
   const frameRef = useRef<HTMLDivElement>(null);
 

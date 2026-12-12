@@ -37,6 +37,7 @@ Visitors arrive via GitHub, developer/tech sharing, or direct link on desktop (1
 ## Brand Commitments
 
 - Name: **Lindung.ai** ("Lindung" means protect/shelter).
+- Character and mark: Perisai, a shield with a face. Brand colour: indigo; amber means raw personal data.
 - Craft bar: flagship SaaS marketing polish (Vercel, Spotify, Netflix level of visual authority and rhythm), open to distinct visual worlds.
 - Light and dark mode required, defaulting to system preference.
 

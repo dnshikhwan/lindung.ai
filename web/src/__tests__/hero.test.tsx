@@ -2,7 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { expect, test, vi } from "vitest";
 import { Header } from "@/components/landing/header";
 import { Hero } from "@/components/landing/hero";
-import { GITHUB_URL, hero } from "@/lib/content";
+import { actions, GITHUB_URL, hero } from "@/lib/content";
 
 test("Hero renders one h1 with the headline", () => {
   render(<Hero />);
@@ -32,6 +32,21 @@ test("Hero comparison slider splits between Before and Masked views", () => {
 
   fireEvent.change(slider, { target: { value: "100" } });
   expect(slider).toHaveValue("100");
+});
+
+test("Mask, Ask and Restore drive the comparison and the character's message", () => {
+  render(<Hero />);
+  const slider = screen.getByRole("slider");
+  for (const [i, value] of [
+    ["mask", "0"],
+    ["restore", "100"],
+    ["ask", "0"],
+  ] as const) {
+    const action = actions.find((a) => a.pose === i)!;
+    fireEvent.click(screen.getByRole("button", { name: action.label }));
+    expect(slider).toHaveValue(value);
+    expect(screen.getByText(action.says)).toBeInTheDocument();
+  }
 });
 
 test("Header has nav links and a theme toggle", () => {

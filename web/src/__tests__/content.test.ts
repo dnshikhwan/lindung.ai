@@ -5,7 +5,6 @@ import {
   allCopy,
   example,
   hero,
-  principles,
   roadmap,
   steps,
 } from "@/lib/content";
@@ -43,10 +42,6 @@ describe("content", () => {
     for (const raw of ["900101", "5678", "4111"]) {
       expect(example.after).not.toContain(raw);
     }
-  });
-
-  test("four principles", () => {
-    expect(principles).toHaveLength(4);
   });
 
   test("roadmap has eight phases and only Design is done", () => {
