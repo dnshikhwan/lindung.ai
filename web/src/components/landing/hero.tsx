@@ -1,10 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { Agent, type Pose } from "@/components/landing/agent";
 import { HeroStage } from "@/components/landing/hero-stage";
-import { actions, GITHUB_URL, greeting, hero } from "@/lib/content";
+import { buttonVariants } from "@/components/ui/button";
+import { actions, greeting, hero } from "@/lib/content";
+import { cn } from "@/lib/utils";
 
 export function Hero() {
   const [pose, setPose] = useState<Pose>("idle");
@@ -19,11 +22,25 @@ export function Hero() {
         </h1>
         <p className="max-w-[60ch] text-lg leading-[1.6] text-pretty text-muted-foreground">{hero.subline}</p>
         <div className="flex flex-wrap justify-center gap-3">
-          <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-brand px-8 py-3 font-semibold text-brand-foreground hover:opacity-90">
+          <Link
+            href="/signup"
+            className={cn(
+              buttonVariants({ variant: "default" }),
+              "h-auto gap-2 rounded-full bg-brand px-8 py-3 text-base font-semibold text-brand-foreground hover:bg-brand/90",
+            )}
+          >
             {hero.cta}
-            <ArrowUpRight className="size-4" aria-hidden="true" />
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
+          <a
+            href="#how-it-works"
+            className={cn(
+              buttonVariants({ variant: "outline" }),
+              "h-auto rounded-full px-8 py-3 text-base font-semibold hover:border-brand",
+            )}
+          >
+            How it works
           </a>
-          <a href="#how-it-works" className="rounded-full border border-border px-8 py-3 font-semibold hover:border-brand">How it works</a>
         </div>
       </div>
 

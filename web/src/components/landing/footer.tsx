@@ -21,12 +21,21 @@ export function Footer() {
           {COLUMNS.map((c) => (
             <nav key={c.title} aria-label={c.title}>
               <h2 className="text-sm font-semibold">{c.title}</h2>
-              <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
-                {c.links.map(([label, href]) => (
-                  <li key={label}>
-                    <a href={href} className="hover:text-foreground">{label}</a>
-                  </li>
-                ))}
+              <ul className="mt-3 flex flex-col gap-2 text-sm text-muted-foreground">
+                {c.links.map(([label, href]) => {
+                  const external = href.startsWith("http");
+                  return (
+                    <li key={label}>
+                      <a
+                        href={href}
+                        className="hover:text-foreground"
+                        {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
+                      >
+                        {label}
+                      </a>
+                    </li>
+                  );
+                })}
               </ul>
             </nav>
           ))}

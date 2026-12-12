@@ -2,7 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { expect, test, vi } from "vitest";
 import { Header } from "@/components/landing/header";
 import { Hero } from "@/components/landing/hero";
-import { actions, GITHUB_URL, hero } from "@/lib/content";
+import { actions, hero } from "@/lib/content";
 
 test("Hero renders one h1 with the headline", () => {
   render(<Hero />);
@@ -11,10 +11,11 @@ test("Hero renders one h1 with the headline", () => {
   expect(h1s[0]).toHaveTextContent(hero.headline);
 });
 
-test("Hero links to the GitHub repo", () => {
+test("Hero primary CTA links to Sign up and does not link to GitHub", () => {
   render(<Hero />);
-  const link = screen.getByRole("link", { name: "View on GitHub" });
-  expect(link).toHaveAttribute("href", GITHUB_URL);
+  const link = screen.getByRole("link", { name: "Sign up" });
+  expect(link).toHaveAttribute("href", "/signup");
+  expect(screen.queryByRole("link", { name: /github/i })).not.toBeInTheDocument();
 });
 
 test("Hero comparison slider splits between Before and Masked views", () => {
@@ -49,20 +50,25 @@ test("Mask, Ask and Restore drive the comparison and the character's message", (
   }
 });
 
-test("Header has nav links and a theme toggle", () => {
+test("Header has Log in and Sign up visible at 360px, no GitHub link, and a theme toggle", () => {
   render(<Header />);
-  expect(screen.getByRole("link", { name: "How it works" })).toHaveAttribute(
-    "href",
-    "#how-it-works",
-  );
-  expect(screen.getByRole("link", { name: "Roadmap" })).toHaveAttribute(
-    "href",
-    "#roadmap",
-  );
-  expect(screen.getByRole("link", { name: "GitHub" })).toHaveAttribute(
-    "href",
-    GITHUB_URL,
-  );
+  const howItWorks = screen.getByRole("link", { name: "How it works" });
+  expect(howItWorks).toHaveAttribute("href", "#how-it-works");
+  expect(howItWorks.className).toMatch(/\bhidden\b/);
+
+  const roadmapLink = screen.getByRole("link", { name: "Roadmap" });
+  expect(roadmapLink).toHaveAttribute("href", "#roadmap");
+  expect(roadmapLink.className).toMatch(/\bhidden\b/);
+
+  const loginLink = screen.getByRole("link", { name: "Log in" });
+  expect(loginLink).toHaveAttribute("href", "/login");
+  expect(loginLink.className).not.toMatch(/\bhidden\b/);
+
+  const signupLink = screen.getByRole("link", { name: "Sign up" });
+  expect(signupLink).toHaveAttribute("href", "/signup");
+  expect(signupLink.className).not.toMatch(/\bhidden\b/);
+
+  expect(screen.queryByRole("link", { name: /github/i })).not.toBeInTheDocument();
   expect(screen.getByRole("button", { name: "Toggle theme" })).toBeInTheDocument();
 });
 

@@ -7,7 +7,7 @@ export const hero = {
   headline: "Use AI on your documents without exposing personal data.",
   subline:
     "Lindung replaces IDs, phone numbers, emails and card numbers with tokens before an AI model sees anything. You can restore the real values afterwards, and every access is logged.",
-  cta: "View on GitHub",
+  cta: "Sign up",
 };
 
 export const problem = {
@@ -52,7 +52,7 @@ export const greeting = "Hi, I'm Lindung. Pick a step and watch.";
 
 export const preview = {
   title: "One place for your documents",
-  body: "A preview of the screens being designed. The values shown are sample data.",
+  body: "A preview of the workspace prototype. The values shown are sample data.",
   rows: [
     ["Call notes, March", "Indexed", "7"],
     ["Card dispute form", "Masked", "4"],
@@ -78,7 +78,10 @@ export const faq = [
   { q: "What does Lindung detect?", a: "IDs, phone numbers, emails and card numbers. It does not detect everything, so review documents that matter." },
   { q: "Which AI model does it use?", a: "Local models by default, so documents can stay on your own machine." },
   { q: "Who can see real values?", a: "Only people with the right role, and each restore needs a written reason." },
-  { q: "Can I use it today?", a: "Not yet. The design is done and the app is being built in the open." },
+  {
+    q: "Can I use it today?",
+    a: "You can sign up and click through the prototype on sample data today. The backend services are still planned, so do not put real customer data into it.",
+  },
 ];
 
 export const roadmap: { name: string; status: "done" | "planned" }[] = [
