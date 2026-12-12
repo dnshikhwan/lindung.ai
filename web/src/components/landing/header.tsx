@@ -2,7 +2,7 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import { GITHUB_URL } from "@/lib/content";
 
 const linkClass =
-  "rounded-md px-2 py-1 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring";
+  "rounded-md px-2 py-1 text-sm whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring";
 
 export function Header() {
   return (
@@ -17,7 +17,7 @@ export function Header() {
             Roadmap
           </a>
           <a
-            className={linkClass}
+            className={`${linkClass} hidden sm:inline-block`}
             href={GITHUB_URL}
             target="_blank"
             rel="noreferrer"
