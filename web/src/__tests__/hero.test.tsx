@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import { expect, test } from "vitest";
+import { expect, test, vi } from "vitest";
 import { Header } from "@/components/landing/header";
 import { Hero } from "@/components/landing/hero";
 import { GITHUB_URL, hero } from "@/lib/content";
@@ -49,4 +49,16 @@ test("Header has nav links and a theme toggle", () => {
     GITHUB_URL,
   );
   expect(screen.getByRole("button", { name: "Toggle theme" })).toBeInTheDocument();
+});
+
+test("On narrow screens a touch scrolls the cards without moving the split", () => {
+  vi.stubGlobal("matchMedia", () => ({ matches: true }));
+  render(<Hero />);
+  const frame = screen.getByRole("group", { name: "Before and Masked cards" });
+  frame.setPointerCapture = () => {};
+  frame.getBoundingClientRect = () => ({ left: 0, width: 100 }) as DOMRect;
+
+  fireEvent.pointerDown(frame, { clientX: 0, pointerId: 1 });
+  expect(screen.getByRole("slider")).toHaveValue("50");
+  vi.unstubAllGlobals();
 });
