@@ -101,7 +101,7 @@ export function DocumentDetail() {
 
   if (!doc) {
     return (
-      <Card className="mx-auto my-8 w-full max-w-lg">
+      <Card className="w-full max-w-lg">
         <CardHeader className="gap-3">
           <div className="flex size-10 items-center justify-center rounded-xl border border-border bg-surface text-muted-foreground">
             <FileQuestion className="size-5" aria-hidden="true" />
@@ -209,80 +209,94 @@ export function DocumentDetail() {
         </Card>
       ) : null}
 
-      <section aria-labelledby="pii-summary-heading" className="flex flex-col gap-3">
-        <div className="flex items-baseline justify-between gap-2">
-          <h2
-            id="pii-summary-heading"
-            className="font-heading text-base leading-snug font-semibold text-foreground"
-          >
-            Masked tokens by type
-          </h2>
-          <span className="font-mono text-xs tabular-nums text-muted-foreground">
-            {totalTokens} total
-          </span>
-        </div>
-
-        <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {PII_TYPES.map((type) => {
-            const count = counts[type];
-            return (
-              <div
-                key={type}
-                className="flex flex-col gap-1 rounded-xl border border-border bg-card p-4"
-              >
-                <dt className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
-                  {type}
-                </dt>
-                <dd
-                  className={cn(
-                    "font-mono text-2xl leading-none font-semibold tabular-nums",
-                    count > 0 ? "text-foreground" : "text-muted-foreground",
-                  )}
-                >
-                  {count}
-                </dd>
-              </div>
-            );
-          })}
-        </dl>
-      </section>
-
-      <Card>
-        <CardHeader className="border-b border-border">
-          <div className="flex flex-col gap-1">
-            <CardTitle className="flex items-center gap-2">
-              <ShieldCheck
-                className="size-4 shrink-0 text-brand"
-                aria-hidden="true"
-              />
-              <span>Masked text</span>
-            </CardTitle>
-            <CardDescription>
-              Personal values are replaced with tokens before indexing. Raw
-              values stay in the vault.
-            </CardDescription>
-          </div>
-          <CardAction>
-            <Badge
-              variant="outline"
-              className="border-brand-border bg-brand-soft text-brand-soft-foreground"
-            >
-              Masked
-            </Badge>
-          </CardAction>
-        </CardHeader>
-        <CardContent>
-          {doc.segments.length > 0 ? (
-            <div className="rounded-xl border border-border bg-surface/60 p-4 sm:p-5">
-              <MaskedText segments={doc.segments} revealed={false} />
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] xl:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
+        <Card className="min-w-0">
+          <CardHeader className="border-b border-border">
+            <div className="flex flex-col gap-1">
+              <CardTitle className="flex items-center gap-2">
+                <ShieldCheck
+                  className="size-4 shrink-0 text-brand"
+                  aria-hidden="true"
+                />
+                <span>Masked text</span>
+              </CardTitle>
+              <CardDescription>
+                Personal values are replaced with tokens before indexing. Raw
+                values stay in the vault.
+              </CardDescription>
             </div>
-          ) : (
-            <p className="text-sm text-muted-foreground">
-              No masked text is available for this document.
-            </p>
-          )}
-        </CardContent>
-      </Card>
+            <CardAction>
+              <Badge
+                variant="outline"
+                className="border-brand-border bg-brand-soft text-brand-soft-foreground"
+              >
+                Masked
+              </Badge>
+            </CardAction>
+          </CardHeader>
+          <CardContent>
+            {doc.segments.length > 0 ? (
+              <div className="min-h-40 rounded-xl border border-border bg-surface/60 p-4 sm:p-5">
+                <MaskedText segments={doc.segments} revealed={false} />
+              </div>
+            ) : (
+              <p className="text-sm text-muted-foreground">
+                No masked text is available for this document.
+              </p>
+            )}
+          </CardContent>
+        </Card>
+
+        <section
+          aria-labelledby="pii-summary-heading"
+          className="flex min-w-0 flex-col gap-3"
+        >
+          <Card>
+            <CardHeader className="border-b border-border">
+              <div className="flex flex-col gap-1">
+                <CardTitle id="pii-summary-heading">
+                  Masked tokens by type
+                </CardTitle>
+                <CardDescription>
+                  Detected personal fields replaced in this file.
+                </CardDescription>
+              </div>
+              <CardAction>
+                <span className="font-mono text-xs tabular-nums text-muted-foreground">
+                  {totalTokens} total
+                </span>
+              </CardAction>
+            </CardHeader>
+            <CardContent>
+              <dl className="grid grid-cols-2 gap-3">
+                {PII_TYPES.map((type) => {
+                  const count = counts[type];
+                  return (
+                    <div
+                      key={type}
+                      className="flex flex-col gap-1 rounded-xl border border-border bg-surface/60 p-3.5"
+                    >
+                      <dt className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
+                        {type}
+                      </dt>
+                      <dd
+                        className={cn(
+                          "font-mono text-2xl leading-none font-semibold tabular-nums",
+                          count > 0
+                            ? "text-foreground"
+                            : "text-muted-foreground",
+                        )}
+                      >
+                        {count}
+                      </dd>
+                    </div>
+                  );
+                })}
+              </dl>
+            </CardContent>
+          </Card>
+        </section>
+      </div>
     </div>
   );
 }
