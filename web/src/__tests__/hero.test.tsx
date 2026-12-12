@@ -1,0 +1,35 @@
+import { render, screen } from "@testing-library/react";
+import { expect, test } from "vitest";
+import { Header } from "@/components/landing/header";
+import { Hero } from "@/components/landing/hero";
+import { GITHUB_URL, hero } from "@/lib/content";
+
+test("Hero renders one h1 with the headline", () => {
+  render(<Hero />);
+  const h1s = screen.getAllByRole("heading", { level: 1 });
+  expect(h1s).toHaveLength(1);
+  expect(h1s[0]).toHaveTextContent(hero.headline);
+});
+
+test("Hero links to the GitHub repo", () => {
+  render(<Hero />);
+  const link = screen.getByRole("link", { name: "View on GitHub" });
+  expect(link).toHaveAttribute("href", GITHUB_URL);
+});
+
+test("Header has nav links and a theme toggle", () => {
+  render(<Header />);
+  expect(screen.getByRole("link", { name: "How it works" })).toHaveAttribute(
+    "href",
+    "#how-it-works",
+  );
+  expect(screen.getByRole("link", { name: "Roadmap" })).toHaveAttribute(
+    "href",
+    "#roadmap",
+  );
+  expect(screen.getByRole("link", { name: "GitHub" })).toHaveAttribute(
+    "href",
+    GITHUB_URL,
+  );
+  expect(screen.getByRole("button", { name: "Toggle theme" })).toBeInTheDocument();
+});
